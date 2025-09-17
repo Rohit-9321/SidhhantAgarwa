@@ -1,0 +1,120 @@
+/* index.css - simple clean UI */
+:root{
+  --bg: #f6f8fb;
+  --card: #ffffff;
+  --muted: #6b7280;
+  --accent: #2563eb; /* blue */
+  --accent-2: #10b981; /* green */
+  --danger: #ef4444;
+  --shadow: 0 6px 18px rgba(16,24,40,0.06);
+  --radius: 10px;
+  font-family: Inter, Roboto, -apple-system, "Segoe UI", "Helvetica Neue", Arial;
+}
+
+*{box-sizing:border-box}
+html,body,#root{height:100%}
+body{
+  margin:0;
+  background:linear-gradient(180deg,#f8fafc 0%,var(--bg) 100%);
+  color:#0f172a;
+  padding:28px;
+}
+
+/* container */
+.app-container{
+  max-width:980px;
+  margin:0 auto;
+}
+
+/* card */
+.card{
+  background:var(--card);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  padding:18px;
+  margin-bottom:18px;
+}
+
+/* heading */
+h1{font-size:1.6rem;margin:0 0 12px}
+h2{font-size:1.15rem;margin:0 0 12px;color:var(--muted)}
+
+/* form layout */
+.form-row{
+  display:flex;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-bottom:12px;
+}
+.input{
+  flex:1 1 200px;
+  min-width:160px;
+  padding:10px 12px;
+  border-radius:8px;
+  border:1px solid #e6e9ef;
+  background:#fafbfd;
+  outline:none;
+  transition:box-shadow .12s, border-color .12s;
+  font-size:0.95rem;
+}
+.input:focus{border-color:var(--accent); box-shadow:0 6px 12px rgba(37,99,235,0.06);}
+
+/* submit button */
+.btn{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:10px 14px;
+  border-radius:9px;
+  border:0;
+  cursor:pointer;
+  background:var(--accent);
+  color:white;
+  font-weight:600;
+  box-shadow:0 6px 14px rgba(37,99,235,0.12);
+}
+.btn.secondary{
+  background:transparent;
+  color:var(--accent);
+  border:1px solid #dbeafe;
+  box-shadow:none;
+}
+.btn:disabled{opacity:0.6; cursor:not-allowed}
+
+/* list & filters */
+.filters{
+  display:flex;
+  gap:10px;
+  margin-bottom:12px;
+  align-items:center;
+  flex-wrap:wrap;
+}
+.small{
+  font-size:0.9rem;
+  color:var(--muted);
+}
+
+/* table/list */
+.table{
+  width:100%;
+  border-collapse:collapse;
+  margin-top:8px;
+}
+.table th, .table td{
+  text-align:left;
+  padding:10px 8px;
+  border-bottom:1px solid #f0f2f6;
+  font-size:0.95rem;
+}
+.table th{color:var(--muted); font-weight:600; font-size:0.85rem}
+.empty{
+  padding:18px;
+  text-align:center;
+  color:var(--muted);
+}
+
+/* responsive */
+@media (max-width:720px){
+  .form-row{flex-direction:column}
+  .filters{flex-direction:column; align-items:flex-start}
+}
