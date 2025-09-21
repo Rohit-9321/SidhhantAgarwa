@@ -18,7 +18,7 @@ function InventoryForm({ onSuccess }) {
     e.preventDefault();
     setLoading(true);
     try{
-      await axios.post("http://localhost:5000/api/inventory", form);
+      await axios.post("https://sidhhantagarwa-backend.onrender.com/api/inventory", form);
       setForm({ itemCode: "", name1: "", name2: "", price: "", vendorName: "", date: "" });
       onSuccess();
     }catch(err){

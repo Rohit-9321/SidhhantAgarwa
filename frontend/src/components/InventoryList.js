@@ -11,7 +11,7 @@ function InventoryList({ refresh }) {
   const fetchItems = async () => {
     setLoading(true);
     try{
-      const res = await axios.get("http://localhost:5000/api/inventory", { params: filters });
+      const res = await axios.get("https://sidhhantagarwa-backend.onrender.com/api/inventory", { params: filters });
       setItems(res.data);
     }catch(err){
       console.error(err);
